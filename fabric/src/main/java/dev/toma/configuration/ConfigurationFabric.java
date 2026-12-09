@@ -25,6 +25,6 @@ public class ConfigurationFabric implements ModInitializer {
     public void onInitialize() {
         ConfigurationFileManager.FILE_WATCH_MANAGER.startService();
         FabricNetworkManager.INSTANCE.registerMessages();
-        CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> ConfigSaveCommand.register(dispatcher));
+        CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> ConfigSaveCommand.register(dispatcher));
     }
 }

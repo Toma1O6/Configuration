@@ -119,6 +119,6 @@ subprojects {
 }
 
 def isDevelopmentVersion() {
-    def versionString = version.toString()
+    def versionString = mod_version.toString()
     return versionString.contains("-dev")
 }

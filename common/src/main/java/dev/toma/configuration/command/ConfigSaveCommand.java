@@ -1,7 +1,6 @@
 package dev.toma.configuration.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
@@ -15,7 +14,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -28,7 +32,7 @@ import static net.minecraft.commands.Commands.literal;
 
 public final class ConfigSaveCommand {
 
-    private static final SuggestionProvider<CommandSourceStack> SUGGESTION_PROVIDER = new ConfigSuggestionProvider();
+    private static final SuggestionProvider<CommandSourceStack> SUGGESTION_PROVIDER = SuggestionProviders.serverOnly(ConfigSuggestionProvider.INSTANCE);
     private static final SimpleCommandExceptionType NOT_ENOUGH_ARGUMENTS = new SimpleCommandExceptionType(Component.translatable("text.configuration.command.not_enough_arguments"));
     private static final DynamicCommandExceptionType UNKNOWN_CONFIG = new DynamicCommandExceptionType(t -> Component.translatable("text.configuration.command.unknown_config", t));
     private static final Component TEXT_CONFIGS_SAVED = Component.translatable("text.configuration.command.configs_saved").withStyle(ChatFormatting.GREEN);
@@ -50,7 +54,7 @@ public final class ConfigSaveCommand {
                                             throw NOT_ENOUGH_ARGUMENTS.create();
                                         })
                                         .then(
-                                                argument("configId", StringArgumentType.greedyString())
+                                                argument("configId", StringArgument.greedyString())
                                                         .suggests(SUGGESTION_PROVIDER)
                                                         .executes(context -> saveConfig(context, false))
                                         )
@@ -68,10 +72,12 @@ public final class ConfigSaveCommand {
         return 0;
     }
 
-    private static class ConfigSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+    private static class ConfigSuggestionProvider implements ServerOnlyCustomSuggestion {
+
+        private static final ConfigSuggestionProvider INSTANCE = new ConfigSuggestionProvider();
 
         @Override
-        public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+        public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) throws CommandSyntaxException {
             Collection<String> configs = ConfigHolder.getRegisteredConfigs();
             configs.forEach(builder::suggest);
             return builder.buildFuture();
