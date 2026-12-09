@@ -75,7 +75,7 @@ public class ConfigScreen extends AbstractConfigScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (canRenderBackground(minecraft)) {
             // HEADER
             ConfigTheme.Header themeHeader = this.theme.getHeader();
@@ -90,10 +90,10 @@ public class ConfigScreen extends AbstractConfigScreen {
                 graphics.fill(0, HEADER_HEIGHT, width, height - FOOTER_HEIGHT, fillColor);
             }
         }
-        renderables.forEach(renderable -> renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks));
+        renderables.forEach(renderable -> renderable.extractRenderState(graphics));
         ConfigTheme.Scrollbar scrollbar = this.theme.getScrollbar();
         renderScrollbar(graphics, width - scrollbar.width(), HEADER_HEIGHT, scrollbar.width(), height - FOOTER_HEIGHT - HEADER_HEIGHT, index, valueMap.size(), pageSize, scrollbar.backgroundColor());
-        this.renderPost(graphics, partialTicks);
+        this.renderPost(graphics);
     }
 
     @Override

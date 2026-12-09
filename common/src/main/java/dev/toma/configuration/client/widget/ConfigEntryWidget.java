@@ -66,7 +66,7 @@ public class ConfigEntryWidget extends ContainerWidget implements WidgetAdder {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
         ConfigTheme.ConfigEntry configEntry = this.theme.getConfigEntry();
@@ -90,7 +90,7 @@ public class ConfigEntryWidget extends ContainerWidget implements WidgetAdder {
         if (backgroundRenderMode || isHovered) {
             renderScrollingString(label, entryLeft - 5, backgroundRenderMode ? configEntry.color() : 0xFFFFFFFF, graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
         }
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractWidgetRenderState(graphics);
         ValidationResult.Type type = validationResult.type();
         boolean validationRendering = false;
         if (type.isWarningOrError()) {

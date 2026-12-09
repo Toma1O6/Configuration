@@ -38,7 +38,7 @@ public final class ConfigSettingsScreen extends Screen {
                         .pos(10, 40)
                         .maxWidth(this.width - 20)
                         .selected(options.advancedMode)
-                        .onValueChange((checkbox1, b) -> Configuration.options.getConfigValue("advancedMode", Boolean.class).ifPresent(value -> ((BooleanValue) value).forceSetValue(b)))
+                        .onValueChange((_, b) -> Configuration.options.getConfigValue("advancedMode", Boolean.class).ifPresent(value -> ((BooleanValue) value).forceSetValue(b)))
                         .tooltip(Tooltip.create(Component.translatable("text.configuration.options.advanced_mode.tooltip")))
                         .build()
         );
@@ -50,7 +50,7 @@ public final class ConfigSettingsScreen extends Screen {
                         .pos(10, 60)
                         .maxWidth(this.width - 20)
                         .selected(options.hideBackground)
-                        .onValueChange((checkbox1, b) -> Configuration.options.getConfigValue("hideBackground", Boolean.class).ifPresent(value -> ((BooleanValue) value).forceSetValue(b)))
+                        .onValueChange((_, b) -> Configuration.options.getConfigValue("hideBackground", Boolean.class).ifPresent(value -> ((BooleanValue) value).forceSetValue(b)))
                         .tooltip(Tooltip.create(Component.translatable("text.configuration.options.hide_background.tooltip")))
                         .build()
         );
@@ -58,7 +58,7 @@ public final class ConfigSettingsScreen extends Screen {
 
         // Back button
         this.addRenderableWidget(
-                Button.builder(Component.translatable("gui.back"), button -> close())
+                Button.builder(Component.translatable("gui.back"), _ -> close())
                         .pos(5, this.height - 25)
                         .size(120, 20)
                         .build()
@@ -66,8 +66,8 @@ public final class ConfigSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float renderDelta) {
-        super.extractBackground(graphics, mouseX, mouseY, renderDelta);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         // Header BG
         graphics.fill(0, 0, this.width, 30, 0x99 << 24);
         // Footer BG

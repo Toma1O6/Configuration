@@ -30,7 +30,7 @@ public interface ThemeWidget {
 
     boolean isActive();
 
-    boolean isHoveredOrFocused();
+    boolean isHighlighted();
 
     @FunctionalInterface
     interface ChangeListener<T> {

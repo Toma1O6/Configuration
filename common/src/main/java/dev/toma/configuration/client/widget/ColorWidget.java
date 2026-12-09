@@ -49,7 +49,7 @@ public final class ColorWidget extends AbstractThemeWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialRenderTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int providedColor = this.colorSupplier.getAsInt();
         int color = this.argb ? providedColor : (0xFF << 24) | providedColor;
         this.renderBackground(graphics);
@@ -85,7 +85,7 @@ public final class ColorWidget extends AbstractThemeWidget {
         void set(T t);
 
         static <T> GetSet<T> of(Supplier<T> get, Consumer<T> set) {
-            return new GetSet<T>() {
+            return new GetSet<>() {
                 @Override
                 public T get() {
                     return get.get();
@@ -159,7 +159,7 @@ public final class ColorWidget extends AbstractThemeWidget {
             }
 
             @Override
-            public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+            public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
                 int color = this.colorProvider.getAsInt();
                 if (!this.argb) {
                     color |= 0xFF << 24;

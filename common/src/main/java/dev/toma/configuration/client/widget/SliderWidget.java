@@ -12,7 +12,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import java.text.DecimalFormat;
 
@@ -54,7 +53,7 @@ public class SliderWidget<N extends Number & Comparable<N>> extends AbstractThem
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float deltaTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         this.renderBackground(guiGraphics);
         this.applyRenderer(this.handleRenderer, guiGraphics, this.getX() + (int)(this.value * (this.width - 8.0D)), this.getY(), 8, this.getHeight());
         int textColor = this.theme.getWidgetTextColor(this.active, this.isHovered);
@@ -72,7 +71,7 @@ public class SliderWidget<N extends Number & Comparable<N>> extends AbstractThem
 
     public void setValue(double value) {
         double oldValue = this.value;
-        this.value = Mth.clamp(value, 0.0, 1.0);
+        this.value = Math.clamp(value, 0.0, 1.0);
         if (oldValue != this.value) {
             N updatedValue = this.numericValue.getValueFromSlider(this.value);
             this.numericValue.setValue(updatedValue);

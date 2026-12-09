@@ -19,7 +19,7 @@ public class EnumWidget<E extends Enum<E>> extends ThemedButtonWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         this.renderBackground(graphics);
         int textColor = this.theme.getWidgetTextColor(this.active, this.isHovered);
         this.renderString(graphics, textColor);

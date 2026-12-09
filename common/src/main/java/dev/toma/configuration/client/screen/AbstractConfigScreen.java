@@ -14,11 +14,11 @@ import dev.toma.configuration.config.value.ObjectValue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -93,7 +93,7 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
     protected void addSettingsButton() {
         ThemedButtonWidget settings = addRenderableWidget(new ThemedButtonWidget(width - 25, 5, 20, 20, Component.literal("..."), theme));
         settings.setBackgroundRenderer(theme.getButtonBackground(settings));
-        settings.setClickListener((widget, mouseX, mouseY) -> {
+        settings.setClickListener((_, _, _) -> {
             ConfigSettingsScreen settingsScreen = new ConfigSettingsScreen(this);
             this.minecraft.gui.setScreen(settingsScreen);
         });
@@ -106,12 +106,12 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
         Component backLabel = this.isRoot() ? LABEL_SAVE_AND_CLOSE : LABEL_BACK;
         ThemedButtonWidget backButton = addRenderableWidget(new ThemedButtonWidget(5, centerY, 120, 20, backLabel, theme));
         backButton.setBackgroundRenderer(theme.getButtonBackground(backButton));
-        backButton.setClickListener((widget, mouseX, mouseY) -> this.buttonBackClicked());
+        backButton.setClickListener((_, _, _) -> this.buttonBackClicked());
 
         applyButton = addRenderableWidget(new ThemedButtonWidget(width - 25, centerY, 20, 20, CommonComponents.EMPTY, theme));
         applyButton.setBackgroundRenderer(theme.getButtonBackground(applyButton));
         applyButton.setForegroundRenderer(new TextureRenderer(ICON_APPLY, 2, 2, 16, 16));
-        applyButton.setClickListener((widget, mouseX, mouseY) -> {
+        applyButton.setClickListener((_, _, _) -> {
             if (this.holder.isChanged()) {
                 this.holder.save();
                 this.init(width, height);
@@ -124,7 +124,7 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
         revertDefaultButton = addRenderableWidget(new ThemedButtonWidget(width - 50, centerY, 20, 20, CommonComponents.EMPTY, theme));
         revertDefaultButton.setBackgroundRenderer(theme.getButtonBackground(revertDefaultButton));
         revertDefaultButton.setForegroundRenderer(new TextureRenderer(ICON_REVERT_DEFAULT, 2, 2, 16, 16));
-        revertDefaultButton.setClickListener((widget, mouseX, mouseY) -> this.buttonRevertToDefaultClicked());
+        revertDefaultButton.setClickListener((_, _, _) -> this.buttonRevertToDefaultClicked());
         revertDefaultButton.setTooltip(Tooltip.create(ConfigEntryWidget.REVERT_DEFAULTS));
         revertDefaultButton.setTooltipDelay(Duration.ofMillis(300));
         revertDefaultButton.setActive(holder.isChangedFromDefault());
@@ -132,10 +132,10 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
         revertButton = addRenderableWidget(new ThemedButtonWidget(width - 75, centerY, 20, 20, CommonComponents.EMPTY, theme));
         revertButton.setBackgroundRenderer(theme.getButtonBackground(revertButton));
         revertButton.setForegroundRenderer(new TextureRenderer(ICON_REVERT, 2, 2, 16, 16));
-        revertButton.setClickListener((widget, mouseX, mouseY) -> this.buttonRevertChangesClicked());
+        revertButton.setClickListener((_, _, _) -> this.buttonRevertChangesClicked());
         revertButton.setTooltip(Tooltip.create(ConfigEntryWidget.REVERT_CHANGES));
         revertButton.setTooltipDelay(Duration.ofMillis(300));
-        revertButton.setActive(holder.isChanged());;
+        revertButton.setActive(holder.isChanged());
     }
 
     @Override
@@ -165,7 +165,7 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
 
     private void buttonRevertToDefaultClicked() {
         DialogScreen dialog = new DialogScreen(ConfigEntryWidget.REVERT_DEFAULTS, new Component[] {ConfigEntryWidget.REVERT_DEFAULTS_DIALOG_TEXT}, this);
-        dialog.onConfirmed(screen -> {
+        dialog.onConfirmed(_ -> {
             Configuration.LOGGER.info(MARKER, "Reverting config {} to default values", this.getConfigId());
             this.revertToDefault(this.holder.values());
             ConfigurationFileManager.saveClientValues(this.holder);
@@ -176,7 +176,7 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
 
     private void buttonRevertChangesClicked() {
         DialogScreen dialog = new DialogScreen(ConfigEntryWidget.REVERT_CHANGES, new Component[] {ConfigEntryWidget.REVERT_CHANGES_DIALOG_TEXT}, this);
-        dialog.onConfirmed(screen -> {
+        dialog.onConfirmed(_ -> {
             ConfigurationFileManager.reloadClientValues(this.holder);
             dialog.displayPreviousScreen();
         });
@@ -215,7 +215,7 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
 
     public void renderValidationIcon(ValidationResult.Type type, GuiGraphicsExtractor graphics, AbstractWidget widget, int x, int y) {
         Identifier icon = type.iconPath;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0.0F, 0.0F, 16, 16, 16, 16);
+        graphics.blit(GuiPipeline.TEXTURED, icon, x, y, 0.0F, 0.0F, 16, 16, 16, 16);
     }
 
     public static boolean canRenderBackground(Minecraft minecraft) {
@@ -223,22 +223,22 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigEntry
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float renderDelta) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         if (canRenderBackground(minecraft)) {
-            super.extractBackground(graphics, mouseX, mouseY, renderDelta);
+            super.extractBackground(graphics);
         }
     }
 
-    protected void renderPost(GuiGraphicsExtractor graphics, float renderDelta) {
+    protected void renderPost(GuiGraphicsExtractor graphics) {
         if (this.deferredDescription != null) {
-            this.deferredDescription.render(graphics, this.font, this.width, this.height, renderDelta);
+            this.deferredDescription.render(graphics, this.font, this.width, this.height);
             this.deferredDescription = null;
         }
     }
 
     public record DeferredDescription(ValidationResult.Type type, List<FormattedCharSequence> texts, int textColor, int x, int y) {
 
-        public void render(GuiGraphicsExtractor graphics, Font font, int width, int height, float renderDelta) {
+        public void render(GuiGraphicsExtractor graphics, Font font, int width, int height) {
             if (!texts.isEmpty()) {
                 int maxTextWidth = 0;
                 for(FormattedCharSequence textComponent : texts) {

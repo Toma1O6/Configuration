@@ -1,7 +1,7 @@
 package dev.toma.configuration.client.widget.render;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 import java.util.function.Supplier;
@@ -16,6 +16,6 @@ public class SpriteRenderer implements IRenderer {
 
     @Override
     public void draw(GuiGraphicsExtractor graphics, int x, int y, int width, int height, boolean hovered) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, resourceProvider.get(), x, y, width, height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, resourceProvider.get(), x, y, width, height);
     }
 }

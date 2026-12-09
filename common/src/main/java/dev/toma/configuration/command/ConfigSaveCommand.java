@@ -12,6 +12,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import dev.toma.configuration.Configuration;
 import dev.toma.configuration.config.ConfigHolder;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -35,8 +36,8 @@ public final class ConfigSaveCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 literal("configuration")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .executes(stack -> {
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        .executes(_ -> {
                             throw NOT_ENOUGH_ARGUMENTS.create();
                         })
                         .then(
@@ -45,7 +46,7 @@ public final class ConfigSaveCommand {
                         )
                         .then(
                                 literal("save")
-                                        .executes(stack -> {
+                                        .executes(_ -> {
                                             throw NOT_ENOUGH_ARGUMENTS.create();
                                         })
                                         .then(
@@ -70,7 +71,7 @@ public final class ConfigSaveCommand {
     private static class ConfigSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
 
         @Override
-        public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) throws CommandSyntaxException {
+        public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
             Collection<String> configs = ConfigHolder.getRegisteredConfigs();
             configs.forEach(builder::suggest);
             return builder.buildFuture();

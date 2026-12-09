@@ -48,8 +48,8 @@ public abstract class ContainerWidget extends AbstractWidget implements Containe
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        widgets.forEach(widget -> widget.extractRenderState(graphics, mouseX, mouseY, partialTicks));
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        widgets.forEach(widget -> widget.extractRenderState(graphics));
     }
 
     @Override

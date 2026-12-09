@@ -29,8 +29,8 @@ public class DialogScreen extends Screen {
         super(title);
         this.text = text;
         this.background = background;
-        this.onCancel = screen -> displayPreviousScreen();
-        this.onConfirm = screen -> displayPreviousScreen();
+        this.onCancel = _ -> displayPreviousScreen();
+        this.onConfirm = _ -> displayPreviousScreen();
     }
 
     public void onCancelled(DialogRespondEvent cancelEvent) {
@@ -61,15 +61,15 @@ public class DialogScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int backgroundColor = 0xFF << 24;
-        this.background.extractRenderState(graphics, -1, -1, partialTicks);
+        graphics.extractWithoutMouse(() -> this.background.extractRenderState(graphics));
         graphics.nextStratum();
         graphics.fill(0, 0, width, height, 0xAA << 24);
         graphics.fillGradient(this.dialogLeft - 1, this.dialogTop - 1, this.dialogLeft + this.dialogWidth + 1, this.dialogTop + this.dialogHeight + 1, 0xFFFFFFFF, 0xFFFFFFFF);
         graphics.fillGradient(this.dialogLeft, this.dialogTop, this.dialogLeft + this.dialogWidth, this.dialogTop + this.dialogHeight, backgroundColor, backgroundColor);
-        this.renderForeground(graphics, mouseX, mouseY, partialTicks);
-        renderables.forEach(renderable -> renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks));
+        this.renderForeground(graphics);
+        renderables.forEach(renderable -> renderable.extractRenderState(graphics));
     }
 
     @Override
@@ -87,12 +87,7 @@ public class DialogScreen extends Screen {
         return super.keyPressed(event);
     }
 
-    @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-    }
-
-    protected void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void renderForeground(GuiGraphicsExtractor graphics) {
         int headerWidth = this.font.width(this.title);
         graphics.text(font, this.title, this.dialogLeft + (this.dialogWidth - headerWidth) / 2, this.dialogTop + 5, 0xFFFFFFFF);
         int line = 0;
@@ -109,8 +104,8 @@ public class DialogScreen extends Screen {
         int confirmX = this.dialogLeft + this.dialogWidth - 5 - componentWidth;
         int componentY = this.dialogTop + this.dialogHeight - 25;
 
-        this.addRenderableWidget(Button.builder(TEXT_CANCEL, btn -> cancel()).pos(cancelX, componentY).size(componentWidth, 20).build());
-        this.addRenderableWidget(Button.builder(TEXT_CONFIRM, btn -> confirm()).pos(confirmX, componentY).size(componentWidth, 20).build());
+        this.addRenderableWidget(Button.builder(TEXT_CANCEL, _ -> cancel()).pos(cancelX, componentY).size(componentWidth, 20).build());
+        this.addRenderableWidget(Button.builder(TEXT_CONFIRM, _ -> confirm()).pos(confirmX, componentY).size(componentWidth, 20).build());
     }
 
     protected void confirm() {

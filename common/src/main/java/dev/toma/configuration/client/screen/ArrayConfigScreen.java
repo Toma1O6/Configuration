@@ -129,7 +129,7 @@ public class ArrayConfigScreen<V, C extends AbstractArrayValue<V>> extends Abstr
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (canRenderBackground(minecraft)) {
             ConfigTheme.Header themeHeader = this.theme.getHeader();
             ConfigTheme.Footer footer = this.theme.getFooter();
@@ -143,10 +143,10 @@ public class ArrayConfigScreen<V, C extends AbstractArrayValue<V>> extends Abstr
                 graphics.fill(0, HEADER_HEIGHT, width, height - FOOTER_HEIGHT, fillColor);
             }
         }
-        renderables.forEach(renderable -> renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks));
+        renderables.forEach(renderable -> renderable.extractRenderState(graphics));
         ConfigTheme.Scrollbar scrollbar = this.theme.getScrollbar();
         renderScrollbar(graphics, width - scrollbar.width(), HEADER_HEIGHT, scrollbar.width(), height - FOOTER_HEIGHT - HEADER_HEIGHT, index, this.getTotalSize(), pageSize, scrollbar.backgroundColor());
-        this.renderPost(graphics, partialTicks);
+        this.renderPost(graphics);
     }
 
     @Override
