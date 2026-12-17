@@ -19,7 +19,7 @@ for correct Minecraft version and drop the `.jar` file into `mods` directory.
 In the following examples replace the `project.minecraft_version` and `project.configuration_version` by your used properties.
 
 ## Common version overview
-- ![26.4](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.repsy.io%2Ftoma%2Fpublic%2Fdev%2Ftoma%2Fconfiguration%2Fconfiguration-common%2Fmaven-metadata.xml&versionSuffix=26.4&label=26.4)
+- ![26.4](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.repsy.io%2Ftoma%2Fpublic%2Fdev%2Ftoma%2Fconfiguration%2Fconfiguration-common%2Fmaven-metadata.xml&versionSuffix=26.4.1&label=26.4)
 - ![26.3](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.repsy.io%2Ftoma%2Fpublic%2Fdev%2Ftoma%2Fconfiguration%2Fconfiguration-common%2Fmaven-metadata.xml&versionSuffix=26.3&label=26.3)
 - ![26.1](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.repsy.io%2Ftoma%2Fpublic%2Fdev%2Ftoma%2Fconfiguration%2Fconfiguration-common%2Fmaven-metadata.xml&versionSuffix=26.1.2&label=26.1)
 - ![1.21](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.repsy.io%2Fmvn%2Ftoma%2Fpublic%2Fdev%2Ftoma%2Fconfiguration%2Fconfiguration-1.21.1%2Fmaven-metadata.xml&versionSuffix=-common&label=1.21)
