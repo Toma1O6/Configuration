@@ -10,7 +10,7 @@ env:
   JAVA_VERSION: '25'
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: maven-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
